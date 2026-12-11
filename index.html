@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tbilisi Explorer guide</title>
+<meta name="claude:search" content="A one-page guide to Tbilisi Explorer, a daily photo hunt around Tbilisi: how a day works, how points, levels and streaks are counted, and every feature from chests and badges to friends, clans and battles. Dark night-city look with an illustrated skyline and a phone mock-up. Also a feature overview, how-to-play page or app explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0B0D12;--panel:#141821;--raised:#1B2030;--line:#262C3B;--ink:#F3EFE7;--muted:#A6ADBB;--amber:#F2A541;--gold:#E8C77A;--rose:#E2725B;--sky1:#141B33;--sky2:#2A2140}
+:root[data-theme=light]{color-scheme:light;--bg:#F6F1E9;--panel:#FFFFFF;--raised:#FBF7F0;--line:#E4DACB;--ink:#1D1A16;--muted:#5F584E;--amber:#C9780E;--gold:#8A6516;--rose:#B5482F;--sky1:#F3C983;--sky2:#E9A27A}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#F6F1E9;--panel:#FFFFFF;--raised:#FBF7F0;--line:#E4DACB;--ink:#1D1A16;--muted:#5F584E;--amber:#C9780E;--gold:#8A6516;--rose:#B5482F;--sky1:#F3C983;--sky2:#E9A27A}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--amber)}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(36px,6vw,56px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.01em}
+h3{font-size:19px;line-height:1.25}
+p{margin:0 0 .8em;max-width:68ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto;white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
+.scroll{overflow-x:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lead{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:52ch}
+.tag{display:inline-block;font-weight:700;color:var(--amber);margin-bottom:12px}
+.sky{width:100%;height:auto;display:block;border-radius:22px;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:20px}
+.alt .card{background:var(--bg)}
+.card p:last-child{margin-bottom:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;counter-reset:s;margin-top:24px}
+.step{counter-increment:s;border-top:3px solid var(--amber);padding-top:14px}
+.step::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--amber);color:#0B0D12;font-weight:700;margin-bottom:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,4vw,48px);align-items:start}
+.bars{display:grid;gap:10px;margin:14px 0}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--amber)}
+.bar i.r{background:var(--rose)}.bar i.g{background:var(--gold)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.big{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--amber);line-height:1}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin:0 6px 8px 0;font-size:14px;background:var(--bg)}
+.alt .pill{background:var(--raised)}
+.pill b{color:var(--amber);font-weight:700}
+.note{border-left:3px solid var(--gold);padding:4px 0 4px 14px;color:var(--muted);font-size:15px;margin-top:14px}
+.phone{width:min(100%,300px);margin:0 auto;aspect-ratio:9/18.5;border-radius:38px;background:#0B0D12;border:10px solid #23283A;box-shadow:0 24px 60px rgba(0,0,0,.45);padding:16px 14px;display:flex;flex-direction:column;gap:10px;color:#F3EFE7;font-size:13px}
+.phone .top{display:flex;justify-content:space-between;align-items:center}
+.phone .lbl{color:#A6ADBB;font-weight:600;font-size:12px}
+.phone .pillr{border:1px solid #F2A541;color:#F2A541;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}
+.phone .pic{flex:1;border-radius:16px;overflow:hidden;border:1px solid #262C3B;min-height:0}
+.phone .row{display:flex;gap:8px}
+.phone .st{flex:1;border:1px solid #262C3B;border-radius:12px;padding:8px;text-align:center}
+.phone .st b{display:block;font-size:17px;color:#F2A541}
+.phone .btn{background:#F2A541;color:#0B0D12;border-radius:12px;text-align:center;padding:11px;font-weight:700;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.bar{grid-template-columns:7em minmax(0,1fr) 3.6em}}
+@media(prefers-reduced-motion:no-preference){.twinkle{animation:tw 3.2s ease-in-out infinite alternate}@keyframes tw{from{opacity:.35}to{opacity:1}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" style="padding-bottom:28px">
+  <div class="wrap hero">
+    <div>
+      <span class="tag">A daily photo hunt around Tbilisi</span>
+      <h1>Tbilisi Explorer</h1>
+      <p class="lead">Every morning a photo of a secret place in your part of the city appears. Recognise it, go there, and check in with a photo. The faster you find it, the more points you score.</p>
+      <p class="muted">This page explains everything the app does, in plain words: the daily quest, points and levels, streaks and chests, badges and looks, and playing with friends.</p>
+    </div>
+    <svg class="sky" viewBox="0 0 640 420" role="img" aria-label="Tbilisi at night: Narikala fortress on the hill, the Mother of Georgia statue, old balconies, a domed church and the Bridge of Peace over the river">
+      <defs>
+        <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+        <linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3A5C"/><stop offset="1" stop-color="#121728"/></linearGradient>
+      </defs>
+      <rect width="640" height="420" fill="url(#sk)"/>
+      <circle cx="520" cy="78" r="30" fill="#F7E3B5" opacity=".9"/>
+      <g fill="#F7E3B5" class="twinkle"><circle cx="80" cy="50" r="1.6"/><circle cx="160" cy="90" r="1.2"/><circle cx="300" cy="40" r="1.5"/><circle cx="420" cy="120" r="1.1"/><circle cx="600" cy="150" r="1.3"/><circle cx="240" cy="130" r="1"/></g>
+      <path d="M0 250 Q120 190 230 215 T430 200 T640 230 V420 H0Z" fill="#232A45" opacity=".8"/>
+      <path d="M0 280 Q90 210 190 180 Q250 165 300 190 Q360 220 420 250 Q520 260 640 270 V420 H0Z" fill="#1A2036"/>
+      <g fill="#2E3656"><path d="M150 196 h20 v-24 l8-6 l8 6 v24 h16 v-14 h14 v22 h18 v-30 l6-5 l6 5 v40 H150Z"/></g>
+      <g stroke="#3B4466" stroke-width="2"><path d="M152 196 v-6 M176 190 v-8 M206 190 v-6"/></g>
+      <g fill="var(--ink)" opacity=".8"><rect x="318" y="150" width="6" height="40"/><circle cx="321" cy="146" r="5"/><path d="M314 162 l-10 -8 M328 162 l9 -10" stroke="var(--ink)" stroke-width="3"/></g>
+      <path d="M0 320 Q160 300 320 318 T640 312 V420 H0Z" fill="url(#rv)"/>
+      <g stroke="#F2A541" stroke-width="1.5" opacity=".35"><path d="M40 344 h60 M150 360 h40 M260 340 h70 M420 356 h50 M520 342 h70"/></g>
+      <g>
+        <path d="M40 318 V250 h70 v68Z" fill="#2A2234"/><path d="M110 318 V232 h62 v86Z" fill="#33283F"/>
+        <path d="M36 268 h78 v10 H36Z M36 292 h78 v8 H36Z" fill="#5A3C2E"/><path d="M106 252 h70 v10 h-70Z M106 280 h70 v8 h-70Z" fill="#6B4632"/>
+        <g fill="#F2A541" opacity=".85"><rect x="52" y="256" width="10" height="10"/><rect x="82" y="282" width="10" height="9"/><rect x="124" y="240" width="9" height="10"/><rect x="150" y="268" width="9" height="10"/></g>
+        <path d="M470 318 V262 h18 v-20 l14 -22 l14 22 v20 h18 v56Z" fill="#30293C"/><path d="M488 242 h28 l-14 -22Z" fill="#4A3E58"/>
+        <path d="M534 318 V278 h70 v40Z" fill="#2A2234"/><rect x="544" y="288" width="9" height="10" fill="#F2A541" opacity=".8"/><rect x="578" y="294" width="9" height="10" fill="#F2A541" opacity=".6"/>
+      </g>
+      <path d="M250 318 C300 286 360 284 420 300" fill="none" stroke="#9FD6F0" stroke-width="5" stroke-linecap="round"/>
+      <path d="M250 318 C300 286 360 284 420 300" fill="none" stroke="#E8F6FF" stroke-width="1.5" stroke-dasharray="2 6"/>
+      <text x="286" y="276" font-family="Space Grotesk,sans-serif" font-size="12" fill="#E8F6FF" opacity=".8">Bridge of Peace</text>
+      <text x="160" y="160" font-family="Space Grotesk,sans-serif" font-size="12" fill="var(--ink)" opacity=".8">Narikala</text>
+      <text x="334" y="142" font-family="Space Grotesk,sans-serif" font-size="12" fill="var(--ink)" opacity=".8">Kartlis Deda</text>
+      <text x="22" y="404" font-family="Space Grotesk,sans-serif" font-size="12" fill="#A6ADBB">the Mtkvari river</text>
+    </svg>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#day">A day</a><a href="#points">Points</a><a href="#special">Special days</a><a href="#extra">Extra places</a>
+  <a href="#streaks">Streaks and chests</a><a href="#levels">Levels and looks</a><a href="#badges">Badges</a>
+  <a href="#friends">Friends and clans</a><a href="#more">More</a><a href="#admins">For admins</a>
+</div></nav>
+
+<section class="band" id="day">
+  <div class="wrap two">
+    <div>
+      <h2>How a day works</h2>
+      <p>After signing up you draw your <b>region</b> on the map: a circle of 5, 10, 20 or 30 km around a spot you choose. Every day you get one quest inside it, so you never have to cross the whole city. You can change the region later in Me.</p>
+      <div class="steps">
+        <div class="step"><h3>The photo appears</h3><p class="small muted">Usually at 10:00, Tbilisi time. Turn on photo alerts in Me to get a notification.</p></div>
+        <div class="step"><h3>Recognise it</h3><p class="small muted">Stuck? Unlock up to two hint photos, sometimes with a short caption. Each costs a fifth of your points.</p></div>
+        <div class="step"><h3>Go there</h3><p class="small muted">Walk, ride or take the cable car. Every finder scores, but the first finders score most.</p></div>
+        <div class="step"><h3>Check in</h3><p class="small muted">Take a photo in the app. Your position is checked once, at that moment, and must be inside the place's small circle.</p></div>
+      </div>
+      <p class="note">After you find it, the app tells you the place's name and its story, in English, Georgian or Russian, and shows your rank. Your position is never tracked at any other time.</p>
+    </div>
+    <div class="phone" aria-label="The Today screen of the app">
+      <div class="top"><span class="lbl">Location of the day</span><span class="pillr">Vake · 10 km</span></div>
+      <div class="pic"><svg viewBox="0 0 260 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="260" height="300" fill="#3E5C7A"/><rect y="170" width="260" height="130" fill="#6B5A48"/>
+        <path d="M30 300 V120 h90 v180Z" fill="#C59C6F"/><path d="M120 300 V90 h110 v210Z" fill="#B07F5A"/>
+        <path d="M24 150 h102 v12 H24Z M24 210 h102 v12 H24Z" fill="#5A3C2E"/><path d="M114 130 h122 v12 H114Z M114 196 h122 v12 H114Z" fill="#5A3C2E"/>
+        <g stroke="#3B2A20" stroke-width="2"><path d="M30 162 v22 M50 162 v22 M70 162 v22 M90 162 v22 M110 162 v22 M130 142 v22 M154 142 v22 M178 142 v22 M202 142 v22 M226 142 v22"/></g>
+        <g fill="#2A3A4F"><rect x="46" y="230" width="20" height="34" rx="10"/><rect x="84" y="230" width="20" height="34" rx="10"/><rect x="140" y="220" width="22" height="38" rx="11"/><rect x="186" y="220" width="22" height="38" rx="11"/></g>
+      </svg></div>
+      <div class="row"><div class="st"><b>3</b>found it</div><div class="st"><b>70</b>points next</div><div class="st"><b>×1</b>region</div></div>
+      <div class="btn">I'm here, check in</div>
+      <div class="lbl" style="text-align:center">Hint photos: 0 of 2 used</div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="points">
+  <div class="wrap two">
+    <div>
+      <h2>Points: be quick, use few hints</h2>
+      <p>The first person to find the place gets <b>100 points</b>, the second 90, the third 80, and so on down to a floor of 20, so even a late finder scores.</p>
+      <div class="bars" aria-label="Points by finishing place">
+        <div class="bar"><span>1st finder</span><i style="width:100%"></i><b>100</b></div>
+        <div class="bar"><span>2nd</span><i style="width:90%"></i><b>90</b></div>
+        <div class="bar"><span>3rd</span><i style="width:80%"></i><b>80</b></div>
+        <div class="bar"><span>5th</span><i style="width:60%"></i><b>60</b></div>
+        <div class="bar"><span>9th and later</span><i style="width:20%"></i><b>20</b></div>
+      </div>
+      <p>Each hint photo you unlock takes away 20% (at most 60%).</p>
+    </div>
+    <div>
+      <h3>A bigger region scores more</h3>
+      <p class="muted">A wide circle means more travelling, so its points are multiplied. The multiplier is fixed when you first open the day's quest.</p>
+      <div class="bars" aria-label="Region multiplier">
+        <div class="bar"><span>5 km</span><i class="g" style="width:37.5%"></i><b>×0.75</b></div>
+        <div class="bar"><span>10 km</span><i class="g" style="width:50%"></i><b>×1</b></div>
+        <div class="bar"><span>20 km</span><i class="g" style="width:75%"></i><b>×1.5</b></div>
+        <div class="bar"><span>30 km</span><i class="g" style="width:100%"></i><b>×2</b></div>
+      </div>
+      <h3 style="margin-top:22px">Leaderboards</h3>
+      <p>Compare points for this week, this month or all time, in three tables: <b>Region</b> (players who scored in your area), <b>Friends</b> and <b>Clans</b>. Tap any name to open that player's profile.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="special">
+  <div class="wrap">
+    <h2>Special days</h2>
+    <div class="grid">
+      <div class="card"><h3>Double-points weekends</h3><p>Daily quests found on a Saturday or Sunday score <b>twice</b> the points. Today shows a banner when it's on.</p></div>
+      <div class="card"><h3>Sponsor Sundays</h3><p>On Sundays the secret places are cafés and other local spots. Some offer finders a reward: you see "there's a reward" before, and a 6-character code after you find it. Show it at the place within 7 days; it works once.</p></div>
+      <div class="card"><h3>Player Fridays</h3><p>The first finder of Thursday's quest chooses Friday's place: a new spot within 5 km of Thursday's, with a main photo, two hint photos and a pin, sent by 09:00 on Friday. Everyone hunts it from 10:00, the picker included.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="extra">
+  <div class="wrap two">
+    <div>
+      <h2>Extra places</h2>
+      <p>Can't wait for tomorrow? An extra place is a secret spot just for you, picked at random inside your region from places you haven't had yet. You have <b>24 hours</b> to find it, for a flat <b>50 points</b> times your region multiplier, minus 20% per hint. One at a time; nothing is used up if there's none left in your area.</p>
+      <p class="note">Buying needs the App Store or Google Play version of the app, which isn't out yet. You can also win extra places from chests and from inviting friends.</p>
+    </div>
+    <div class="card">
+      <table class="stack">
+        <thead><tr><th>Pack</th><th>Price</th><th>Per place</th></tr></thead>
+        <tbody>
+          <tr><td>1 extra place</td><td>1 ₾</td><td>1 ₾</td></tr>
+          <tr><td>3 extra places</td><td>2.50 ₾</td><td>0.83 ₾</td></tr>
+          <tr><td>5 extra places</td><td>4 ₾</td><td>0.80 ₾</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="streaks">
+  <div class="wrap two">
+    <div>
+      <h2>Streaks, freezes and chests</h2>
+      <p>Find the daily quest several days in a row to build a <b>streak</b>. Missing a day ends it, unless you hold a <b>streak freeze</b> (0.50 ₾ in the store version): it is used automatically for a missed day and keeps your streak alive. A freeze only covers days after you got it.</p>
+      <p>Every <b>7 days</b> of streak (7, 14, 21…) earns a free <b>chest</b>. You can also buy one for <b>100 points</b>; those points come off your total and the leaderboards. Open it in Me for a random reward, or give an unopened chest to a friend.</p>
+    </div>
+    <div>
+      <h3>What's inside a chest</h3>
+      <div class="bars" aria-label="Chest reward chances">
+        <div class="bar"><span>25 points</span><i style="width:60%"></i><b>15%</b></div>
+        <div class="bar"><span>50 points</span><i style="width:40%"></i><b>10%</b></div>
+        <div class="bar"><span>100 points</span><i style="width:20%"></i><b>5%</b></div>
+        <div class="bar"><span>Streak freeze</span><i class="g" style="width:100%"></i><b>25%</b></div>
+        <div class="bar"><span>Extra place</span><i class="g" style="width:80%"></i><b>20%</b></div>
+        <div class="bar"><span>Rare look</span><i class="r" style="width:100%"></i><b>25%</b></div>
+      </div>
+      <p class="small muted">Rare looks come only from chests: the Treasure frame, the titles Lucky Finder, Keeper of the Old Keys and Golden Fleece Seeker, and the old key, qvevri, saperavi and golden fleece stickers. Once you own them all, that share becomes a streak freeze.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="levels">
+  <div class="wrap two">
+    <div>
+      <h2>Levels and your look</h2>
+      <p>Every point you ever earn counts towards your <b>level</b>. New players start at level 0.</p>
+      <div class="bars" aria-label="Points needed per level">
+        <div class="bar"><span>Levels 1–50</span><i style="width:33%"></i><b>100</b></div>
+        <div class="bar"><span>Levels 51–100</span><i style="width:66%"></i><b>200</b></div>
+        <div class="bar"><span>Levels 101–150</span><i style="width:100%"></i><b>300</b></div>
+      </div>
+      <p class="small muted">Points per level; every further 50 levels costs 100 more each. Level 50 takes 5,000 points, level 100 takes 15,000 and level 150 takes 30,000.</p>
+      <p>Your profile has a <b>picture</b> (free), a short <b>bio</b> and your level. Everyone signed in can see it. You can report a picture or bio that isn't right, and admins can clear it.</p>
+    </div>
+    <div>
+      <h3>Unlocked by level, never bought</h3>
+      <p class="muted small">Better ones need higher levels. Wear one of each in Me → My look; your sticker shows right after your name.</p>
+      <p><span class="pill">Frames:</span> <span class="pill">Bronze <b>3</b></span><span class="pill">Silver <b>10</b></span><span class="pill">Gold <b>20</b></span><span class="pill">Amber glow <b>35</b></span><span class="pill">Old Town <b>50</b></span><span class="pill">Ruby <b>75</b></span><span class="pill">Emerald <b>100</b></span><span class="pill">Legend <b>150</b></span></p>
+      <p><span class="pill">Titles:</span> <span class="pill">Fresh Tourist <b>1</b></span><span class="pill">Alley Scout <b>5</b></span><span class="pill">Courtyard Hunter <b>10</b></span><span class="pill">Balcony Spotter <b>20</b></span><span class="pill">Sololaki Sleuth <b>30</b></span><span class="pill">True Tbilisian <b>50</b></span><span class="pill">Tamada of the Hunt <b>75</b></span><span class="pill">Keeper of Narikala <b>100</b></span><span class="pill">Legend of Tbilisi <b>150</b></span></p>
+      <p><span class="pill">Stickers:</span> <span class="pill">Photo hunter <b>2</b></span><span class="pill">Khinkali <b>5</b></span><span class="pill">Rtveli harvest <b>8</b></span><span class="pill">Sulphur baths <b>12</b></span><span class="pill">Cable car <b>20</b></span><span class="pill">Narikala <b>30</b></span><span class="pill">Bridge of Peace <b>45</b></span><span class="pill">Puppet theatre <b>60</b></span><span class="pill">Pirosmani's roses <b>90</b></span><span class="pill">Queen Tamar's crown <b>120</b></span></p>
+      <p class="small muted">Numbers are the level each one unlocks at.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="badges">
+  <div class="wrap">
+    <h2>29 badges to collect</h2>
+    <p class="muted">Badges are awards for what you've done. Only accepted check-ins count. When you earn a new one, the check-in screen tells you.</p>
+    <div class="grid" id="badgeGrid"></div>
+  </div>
+</section>
+
+<section class="band alt" id="friends">
+  <div class="wrap">
+    <h2>Play with friends</h2>
+    <div class="grid">
+      <div class="card"><h3>Friends</h3><p>Add friends by username in Social. You see their level and this week's points, and you climb the Friends leaderboard together.</p></div>
+      <div class="card"><h3>Invite codes</h3><p>Everyone has a 6-character invite code. When a friend enters yours before their first find (also possible on the sign-up screen), you become friends, and when they find their first place you <b>both</b> get a free extra place.</p></div>
+      <div class="card"><h3>Friend battles</h3><p>Challenge a friend for 1 day or 1 week. It starts the next day. Whoever scores more takes <b>half</b> of the other's points from that time, and it shows on every leaderboard. A tie moves nothing. Up to 3 open battles at once.</p></div>
+      <div class="card"><h3>Clans</h3><p>Join or start a clan with a 2–4 letter tag (one clan each). Members see each other's points. The owner can name helpers; the owner and helpers can remove members, who then wait 7 days to rejoin. Clans have their own leaderboard.</p></div>
+      <div class="card"><h3>Chat</h3><p>Clan chat and private chat with friends. You can delete your own messages, report a message, or block a player, which hides their messages and stops requests and chat both ways.</p></div>
+      <div class="card"><h3>Finds feed</h3><p>Social → Feed shows what your friends and clan-mates found in the last 14 days, plus news from the game team. Places that can still be hunted stay hidden, so nobody gives away the answer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="more">
+  <div class="wrap">
+    <h2>And also</h2>
+    <div class="grid">
+      <div class="card"><h3>My map</h3><p>Me → My places → Show my map puts a pin on every place you've found. Tap a pin for its story.</p></div>
+      <div class="card"><h3>Share card</h3><p>After a find, share a picture card with your rank and points.</p></div>
+      <div class="card"><h3>Three languages</h3><p>English, Georgian and Russian, chosen in Me. Place names and stories are translated too.</p></div>
+      <div class="card"><h3>Night or day look</h3><p>Dark (Tbilisi at night), Light (Tbilisi by day) or Auto, which follows your phone.</p></div>
+      <div class="card"><h3>How to play</h3><p>Five short screens shown on your first visit, and again any time from Me.</p></div>
+      <div class="card"><h3>Photo alerts</h3><p>A notification on your phone when the day's photo goes live. Switch it on or off in Me.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="admins">
+  <div class="wrap two">
+    <div>
+      <h2>For admins</h2>
+      <p>The Admin tab is where the game is run. Admins add places with a pin and check radius, then schedule quests: a main photo, up to two hint photos with captions in three languages, a start time, and optionally a sponsor's offer. Quests without a date wait in the <b>reserve</b> and are used automatically on a day when an area has nothing scheduled. A separate <b>extra-place pack</b> feeds extra places.</p>
+    </div>
+    <div>
+      <p>Admins also review check-in photos, deal with reported messages and profiles, post news to the feed, and see <b>stats</b>: players, finds, sign-ups, purchases and chests per day. A "test check-ins" switch lets an admin try the app from home; it must be off before real players join.</p>
+      <p class="note">Every place's pin is checked by an admin before it can be used automatically.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <p class="small muted">Tbilisi Explorer is still being built: buying extra places and streak freezes arrives with the App Store and Google Play version. All times are Tbilisi time.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const badges = [
+    ['First find', 'Find your first place.'],
+    ['10 places found', 'Find 10 places.'],
+    ['25 places found', 'Find 25 places.'],
+    ['50 places found', 'Find 50 places.'],
+    ['100 places found', 'Find 100 places.'],
+    ['3-day streak', 'Find the daily place 3 days in a row.'],
+    ['7-day streak', 'Find the daily place 7 days in a row.'],
+    ['14-day streak', 'Find the daily place 14 days in a row.'],
+    ['30-day streak', 'Find the daily place 30 days in a row.'],
+    ['First to find it', 'Be the first to find a daily place.'],
+    ['Speed champion', 'Be the first to find a daily place 5 times.'],
+    ['On the podium', 'Finish in the top 3 of a daily place 10 times.'],
+    ['Quick off the mark', 'Find a daily place within 30 minutes of its start, 3 times.'],
+    ['Night owl', 'Find a place between 8 pm and 5 am.'],
+    ['Eagle eye', 'Find 5 places without hint photos.'],
+    ['Sharp eye', 'Find 20 places without hint photos.'],
+    ['District explorer', 'Find places in 5 different districts.'],
+    ['City explorer', 'Find places in 10 different districts.'],
+    ['Sunday regular', 'Find 4 Sponsor Sunday places.'],
+    ['Weekend hunter', 'Find 5 places on double-points weekends.'],
+    ['Bonus hunter', 'Find an extra place.'],
+    ['Bonus collector', 'Find 5 extra places.'],
+    ['Good company', 'Have 5 friends in the app.'],
+    ['Clan member', 'Join or start a clan.'],
+    ['Recruiter', 'Invite a friend who goes on to find a place.'],
+    ['First chest', 'Open your first chest.'],
+    ['Treasure hunter', 'Open 10 chests.'],
+    ['Chest master', 'Open 50 chests.'],
+    ['Generous friend', 'Give 3 chests to friends.'],
+  ];
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  document.getElementById('badgeGrid').innerHTML = badges
+    .map(([n, a]) => `<div class="card" style="padding:14px 16px"><h3 style="font-size:16px;margin:0 0 4px">${esc(n)}</h3><p class="small muted" style="margin:0">${esc(a)}</p></div>`)
+    .join('');
+}
+</script>
+</body>
+</html>
